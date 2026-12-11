@@ -1,9 +1,23 @@
 from random import randint
+from enum import Enum
+
+class Movement(Enum):
+    UP = (0, 1)
+    DOWN = (0, -1)
+    LEFT = (-1, 0)
+    RIGHT = (1, 0)
 
 class Map:
+
+    SIZE = 15
+
     def __init__(self) -> None:
-        self.map = [["" for _ in range(15)] for _ in range(15)]
-        self._left_monster = 0
+        self.map = [["" for _ in range(self.SIZE)] for _ in range(self.SIZE)]
+        self.case_seen = [[False for _ in range(self.SIZE)] for _ in range(self.SIZE)]
+        self._pos = [0, 0]
+
+        self._left_monster = 10
+        self._pos_monsters = set()
 
     @property
     def map(self) -> list[list[str]]:
@@ -20,3 +34,50 @@ class Map:
     @left_monster.setter
     def left_monster(self, value: int) -> None:
         self._left_monster = value
+
+    @property
+    def pos_x(self) -> int:
+        return self._pos[0]
+
+    @pos_x.setter
+    def pos_x(self, value: int) -> None:
+        self._pos[0] = value
+
+    @property
+    def pos_y(self) -> int:
+        return self._pos[1]
+
+    @pos_y.setter
+    def pos_y(self, value: int) -> None:
+        self._pos[1] = value
+
+    def move(self, movement:Movement) -> None:
+        """Move character in the map to explore it. Check if the movement is
+        possible or not.
+
+        Args:
+            movement (Movement): Enum of movement (UP, DOWN, LEFT, RIGHT)
+        """
+        if movement.value[1] < 0 and self.pos_y >= 1:  # Left
+            self.pos_y += movement.value[1]
+        elif movement.value[1] > 0 and self.pos_y <= self.SIZE - 2:  # Right
+            self.pos_y += movement.value[1]
+        elif movement.value[0] < 0 and self.pos_x >= 1:  # Up
+            self.pos_x += movement.value[0]
+        elif movement.value[0] > 0 and self.pos_x <= self.SIZE - 2:  # Down
+            self.pos_x += movement.value[0]
+
+    def spawn_monsters(self) -> None:
+        """Spawn 10 monsters inside the map at the exception of (0, 0) where the
+        hero starts. All monsters need to be at 2 distances from each other with
+        UP, DOWN, LEFT or RIGHT. The choice of the monster is 50% Wolf "W", 40%
+        Orc "O" and 10% Baby Dragon "B".
+        """
+        while len(self._pos_monsters) < self.left_monster:
+            x = randint(0, self.SIZE - 1)
+            y = randint(0, self.SIZE - 1)
+            if (x, y) != (0, 0) and (x, y) not in self._pos_monsters:
+                if all(abs(x - mx) + abs(y - my) >= 2 for mx, my in self._pos_monsters):
+                    self._pos_monsters.add((x, y))
+                    monster_type = "W" if randint(1, 10) <= 5 else ("O" if randint(1, 10) <= 9 else "B")
+                    self.map[x][y] = monster_type
