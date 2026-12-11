@@ -1,3 +1,3 @@
-from .map import Map
+from .map import Map, Movement
 
-__all__ = ["Map"]
+__all__ = ["Map", "Movement"]
