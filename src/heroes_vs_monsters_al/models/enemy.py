@@ -1,5 +1,5 @@
 from .entity import Entity
-from .items import Gold, Leather
+from .item import Gold, Leather
 
 
 class Enemy(Entity):

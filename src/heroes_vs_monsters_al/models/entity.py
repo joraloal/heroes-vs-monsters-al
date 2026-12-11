@@ -1,6 +1,6 @@
 import abc
 
-from randomness import Dice
+from ..randomness import Dice
 
 
 class Entity(abc.ABC):
@@ -10,7 +10,8 @@ class Entity(abc.ABC):
         for stat in self.STATS:
             setattr(self, "_base_" + stat.lower(), sum(Dice(6).roll(4, best=3)))
         # initialise HP
-        self._hp = self.end + self.modifier("end")
+        self._max_hp = self.end + self.modifier("end")
+        self._hp = self._max_hp
 
     @property
     def hp(self):
@@ -30,6 +31,17 @@ class Entity(abc.ABC):
     @property
     def stats(self):
         return {"HP": self.hp, "STR": self.str, "END": self.end}
+
+    def hit(self, entity: Entity):
+        damage = max(1, Dice(4).roll() + self.modifier("str"))
+        entity.take_damage(damage)
+
+    @property
+    def alive(self):
+        return self.hp > 0
+
+    def take_damage(self, damage):
+        self._hp -= damage
 
     def __repr__(self):
         stats = self.stats
