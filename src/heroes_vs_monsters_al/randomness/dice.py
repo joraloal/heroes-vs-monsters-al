@@ -2,6 +2,9 @@ from random import randint
 
 class Dice:
 
+    ONE_ROLL = 1
+    ALL_NUMBER = 0
+
     def __init__(self, max_dice:int, min_dice:int=1) -> None:
         self._min_dice = min_dice
         self._max_dice = max_dice
@@ -37,13 +40,13 @@ class Dice:
         if times <= 0 or times < best:
             raise ValueError("Wrong parameter in Dice.roll")
 
-        if times == 1:  # Only one roll
+        if times == self.ONE_ROLL:  # Only one roll
             return randint(self.min_dice, self.max_dice)
 
         res = []  # Multiple rolls
         for _ in range(times):
             res.append(randint(self.min_dice, self.max_dice))
 
-        if best == 0:
+        if best == self.ALL_NUMBER:
             return res
         return sorted(res, reverse=True)[:best]
