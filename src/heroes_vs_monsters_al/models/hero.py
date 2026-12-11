@@ -1,18 +1,40 @@
 from .entity import Entity
+from .item import Item
+from ..randomness import Dice
 
 
 class Hero(Entity):
-    pass
+    def __init__(self):
+        self.health_potions: int = 0
+        self.inventory: list[Item] = []
+        super().__init__()
+
+    def use_health_potion(self):
+        if self.health_potions <= 0:
+            raise ValueError("No potion in inventory")
+
+        heal = Dice(6).roll()
+        self._hp = min(self._max_hp, self._hp + heal)
+
+        self.health_potions -= 1
+
+    def refill_potions(self, amount: int):
+        if amount <= 0:
+            raise ValueError("amount must be positive")
+        self.health_potions += amount
+
+    def loot(self, creature: Enemy):
+        self.inventory.extend(creature.loot)
 
 
 class Human(Hero):
     def __init__(self):
-        self.str_bonus = 1
-        self.end_bonus = 1
+        self.str_bonus: int = 1
+        self.end_bonus: int = 1
         super().__init__()
 
 
 class Dwarf(Hero):
     def __init__(self):
-        self.end_bonus = 2
+        self.end_bonus: int = 2
         super().__init__()
