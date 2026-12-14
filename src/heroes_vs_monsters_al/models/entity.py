@@ -32,16 +32,24 @@ class Entity(abc.ABC):
     def stats(self):
         return {"HP": self.hp, "STR": self.str, "END": self.end}
 
-    def hit(self, entity: Entity):
+    def attack(self):
+        """Calculate the base damage done by the character, with the current equipped weapon (weapons currently not implemented).
+        Returns the damage done before any reduction by the defending entity. These are meant to be calculated in Entity.defend().
+        """
+        # For now, just roll the damage. Idea: Implement damage types, weapons, ...
+        # Base damage roll is 1D4 + STR_MOD, minimum 1 damage
         damage = max(1, D4.roll() + self.modifier("str"))
-        entity.take_damage(damage)
+        return damage
+
+    def defend(self, damage):
+        """Calculates the final amount of damage taken after reductions, and updates the character's current HP accordingly."""
+        # For now, just take the damage. Idea: Armor and damage reductions
+        self._hp = max(0, self._hp - damage)
 
     @property
     def alive(self):
+        """Returns True if the entity is alive, False otherwise. In this context, "Alive" means having HP greater than zero"""
         return self.hp > 0
-
-    def take_damage(self, damage):
-        self._hp -= damage
 
     def __repr__(self):
         stats = self.stats
