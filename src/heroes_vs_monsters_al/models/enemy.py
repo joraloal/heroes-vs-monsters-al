@@ -3,7 +3,7 @@ from .item import Gold, Leather
 
 
 class Enemy(Entity):
-    pass
+    is_hero = False
 
 
 class Wolf(Enemy):

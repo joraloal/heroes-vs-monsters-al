@@ -5,6 +5,8 @@ from ..randomness import D6
 
 
 class Hero(Entity):
+    is_hero = True
+
     def __init__(self):
         self.health_potions: int = 0
         self.inventory: list[Item] = []
