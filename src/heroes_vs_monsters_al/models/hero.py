@@ -1,4 +1,5 @@
-from .entity import Entity, Enemy
+from .entity import Entity
+from .enemy import Enemy
 from .item import Item
 from ..randomness import D6
 

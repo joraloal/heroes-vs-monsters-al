@@ -1,8 +1,6 @@
 import abc
 
-<<<<<<< Updated upstream
-from ..randomness import Dice
-from randomness import D4, D6
+from ..randomness import D4, D6
 
 
 class Item(abc.ABC):
