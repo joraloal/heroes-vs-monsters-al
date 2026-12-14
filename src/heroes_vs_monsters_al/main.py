@@ -6,7 +6,7 @@ from .map import Map, Movement
 from .fight import Fight
 from .models import Human, Dwarf, Wolf, Orc, BabyDragon
 
-ENNEMIES = {"W": Wolf(), "O": Orc(), "B": BabyDragon()}
+ENNEMIES = {"W": "Wolf", "O": "Orc", "B": "BabyDragon"}
 
 # Scan codes are layout independent (key names are localized on Windows,
 # e.g. "echap" instead of "esc" on a French keyboard).
@@ -75,8 +75,13 @@ def main() -> None:
 
         # Check for fighting
         if (map_mat.pos_x, map_mat.pos_y) in map_mat.pos_monsters:
-            print(f"You encountered a monster: {map_mat.map[map_mat.pos_x][map_mat.pos_y]}!")
-            fight = Fight(hero, ENNEMIES[map_mat.map[map_mat.pos_x][map_mat.pos_y]])
+            print(f"You encountered a monster: {ENNEMIES[map_mat.map[map_mat.pos_x][map_mat.pos_y]]}!")
+            match map_mat.map[map_mat.pos_x][map_mat.pos_y]:
+                case "W": ennemy = Wolf()
+                case "O": ennemy = Orc()
+                case "B": ennemy = BabyDragon()
+                case _: pass
+            fight = Fight(hero, ennemy)
             result = fight.run()
             if result == hero:
                 print("You won the fight!")
