@@ -1,6 +1,8 @@
 import abc
 
+<<<<<<< Updated upstream
 from ..randomness import Dice
+from randomness import D4, D6
 
 
 class Item(abc.ABC):
@@ -15,9 +17,9 @@ class Item(abc.ABC):
 
 class Leather(Item):
     def __init__(self):
-        self._value = Dice(4).roll()
+        self._value = D4.roll()
 
 
 class Gold(Item):
     def __init__(self):
-        self._value = Dice(6).roll()
+        self._value = D6.roll()
