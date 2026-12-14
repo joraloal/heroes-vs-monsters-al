@@ -63,10 +63,10 @@ def main() -> None:
                 if (i, j) == (map_mat.pos_x, map_mat.pos_y):
                     print("H", end=" ")
                 elif map_mat.case_seen[i][j]:
-                    if (i, j) in map_mat.pos_monsters:
-                        print(map_mat.map[i][j], end=" ")
-                    else:
+                    if map_mat.map[i][j] == "":
                         print(".", end=" ")
+                    else:
+                        print(map_mat.map[i][j], end=" ")
                 else:
                     print("?", end=" ")
             print()
@@ -79,7 +79,7 @@ def main() -> None:
             if result == hero:
                 print("You won the fight!")
                 map_mat.left_monster -= 1
-                map_mat.pos_monsters.remove((map_mat.pos_x, map_mat.pos_y))
+                map_mat.remove_monster()
             else:
                 print("You lost the fight. Game over.")
                 return
