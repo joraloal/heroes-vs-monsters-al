@@ -13,6 +13,7 @@ dependencies = [
 
 [project.scripts]
 main = "heroes_vs_monsters_al:main"
+tests = "heroes_vs_monsters_al.tests:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

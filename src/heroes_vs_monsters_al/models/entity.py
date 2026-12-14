@@ -1,6 +1,7 @@
 import abc
+import random
 
-from ..randomness import D4, D6
+from ..randomness import D4, D6, D20
 
 
 class Entity(abc.ABC):
@@ -11,11 +12,15 @@ class Entity(abc.ABC):
             setattr(self, "_base_" + stat.lower(), sum(D6.roll(4, best=3)))
         # initialise HP
         self._max_hp = self.end + self.modifier("end")
-        self._hp = self._max_hp
+        self._hp = self.max_hp
 
     @property
     def hp(self):
         return self._hp
+
+    @property
+    def max_hp(self):
+        return self._max_hp
 
     @property
     def str(self):
@@ -25,7 +30,7 @@ class Entity(abc.ABC):
     def end(self):
         return self._base_end + getattr(self, "end_bonus", 0)
 
-    def modifier(self, stat):
+    def modifier(self, stat: str):
         return min(2, getattr(self, stat) // 5 - 1)
 
     @property
@@ -41,16 +46,30 @@ class Entity(abc.ABC):
         damage = max(1, D4.roll() + self.modifier("str"))
         return damage
 
-    def defend(self, damage):
+    def defend(self, damage: int):
         """Calculates the final amount of damage taken after reductions, and updates the character's current HP accordingly."""
         # For now, just take the damage. Idea: Armor and damage reductions
-        self._hp = max(0, self._hp - damage)
+        self._hp = max(0, self.hp - damage)
 
     @property
     def alive(self):
         """Returns True if the entity is alive, False otherwise. In this context, "Alive" means having HP greater than zero"""
         return self.hp > 0
 
-    def __repr__(self):
+    def target(self, entities: list[Entity]):
+        """Targeting strategy. By default, target a random Entity"""
+        return random.choice(entities)
+
+    def roll_initiative(self):
+        """Draw a random number to determine turn order duringa fight. By default, roll a D20" """
+        return D20.roll()
+
+    def full_heal(self):
+        self._hp = self.max_hp
+
+    def __repr__(self) -> str:
         stats = self.stats
         return f"{type(self).__name__}({stats=})"
+
+    def __str__(self) -> str:
+        return f"{type(self).__name__} ({self.hp}/{self.max_hp})"
