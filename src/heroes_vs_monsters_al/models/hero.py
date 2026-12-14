@@ -1,6 +1,6 @@
-from .entity import Entity
+from .entity import Entity, Enemy
 from .item import Item
-from ..randomness import Dice
+from ..randomness import D6
 
 
 class Hero(Entity):
@@ -13,7 +13,7 @@ class Hero(Entity):
         if self.health_potions <= 0:
             raise ValueError("No potion in inventory")
 
-        heal = Dice(6).roll()
+        heal = D6.roll()
         self._hp = min(self._max_hp, self._hp + heal)
 
         self.health_potions -= 1
