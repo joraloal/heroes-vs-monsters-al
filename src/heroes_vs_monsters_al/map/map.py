@@ -83,7 +83,6 @@ class Map:
         UP, DOWN, LEFT or RIGHT. The choice of the monster is 50% Wolf "W", 40%
         Orc "O" and 10% Baby Dragon "B".
         """
-        print(len(self.pos_monsters), self.left_monster)
         while len(self.pos_monsters) < self.left_monster:
             x = randint(0, self.SIZE - 1)
             y = randint(0, self.SIZE - 1)

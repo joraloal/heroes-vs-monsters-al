@@ -1,20 +1,49 @@
 import random
+import keyboard
 
 from .map import Map, Movement
 from .fight import Fight
-from .models import Wolf, Orc, BabyDragon
+from .models import Human, Dwarf, Wolf, Orc, BabyDragon
 
 ENNEMIES = {"W": Wolf(), "O": Orc(), "B": BabyDragon()}
+
+# Scan codes are layout independent (key names are localized on Windows,
+# e.g. "echap" instead of "esc" on a French keyboard).
+ESC_SCAN_CODE = 1
+KEY_MOVES = {
+    72: Movement.UP,
+    80: Movement.DOWN,
+    75: Movement.LEFT,
+    77: Movement.RIGHT,
+}
+
+
+def wait_for_key() -> int:
+    """Block until an arrow key or Esc is pressed, then wait for its release.
+
+    Waiting for the release ignores the keyboard auto-repeat, so one press
+    gives exactly one movement. Returns the scan code of the key.
+    """
+    while True:
+        event = keyboard.read_event()
+        if event.event_type == keyboard.KEY_DOWN and (
+            event.scan_code in KEY_MOVES or event.scan_code == ESC_SCAN_CODE
+        ):
+            break
+    key = event.scan_code
+    # Swallow repeated KEY_DOWN events until the key is released
+    while True:
+        event = keyboard.read_event()
+        if event.event_type == keyboard.KEY_UP and event.scan_code == key:
+            return key
 
 def main() -> None:
 
     # Pick the hero
     hero_pick = random.choice(["Human", "Dwarf"])
     if hero_pick == "Human":
-        from .models import Human
         hero = Human()
     else:
-        from .models import Dwarf
         hero = Dwarf()
     print(f"Your hero is a {hero.__class__.__name__}!")
 
@@ -55,11 +84,11 @@ def main() -> None:
                 print("You lost the fight. Game over.")
                 return
 
-        # Get the player's move
-        move = input("Enter your move (UP, DOWN, LEFT, RIGHT): ").upper()
-        if move in ["UP", "DOWN", "LEFT", "RIGHT"]:
-            map_mat.move(Movement[move])
-        else:
-            print("Invalid move. Please try again.")
+        print("Use the arrow keys to move, Esc to exit the game")
+        key = wait_for_key()
+        if key == ESC_SCAN_CODE:
+            print("Goodbye!")
+            return
+        map_mat.move(KEY_MOVES[key])
 
     print("Congratulations! You have defeated all the monsters.")

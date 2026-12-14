@@ -7,7 +7,9 @@ authors = [
     { name = "Alexandre H.", email = "ahl@ledav.net" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "keyboard>=0.13.5",
+]
 
 [project.scripts]
 main = "heroes_vs_monsters_al:main"
