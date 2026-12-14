@@ -57,6 +57,11 @@ class Map:
     def pos_monsters(self) -> set[tuple[int, int]]:
         return set(self._pos_monsters)
 
+    def remove_monster(self) -> None:
+        """Remove monster defeated when the fight has been win.
+        """
+        self._pos_monsters.remove((self.pos_x, self.pos_y))
+
     def move(self, movement:Movement) -> None:
         """Move character in the map to explore it. Check if the movement is
         possible or not.
@@ -83,7 +88,6 @@ class Map:
         UP, DOWN, LEFT or RIGHT. The choice of the monster is 50% Wolf "W", 40%
         Orc "O" and 10% Baby Dragon "B".
         """
-        print(len(self.pos_monsters), self.left_monster)
         while len(self.pos_monsters) < self.left_monster:
             x = randint(0, self.SIZE - 1)
             y = randint(0, self.SIZE - 1)
