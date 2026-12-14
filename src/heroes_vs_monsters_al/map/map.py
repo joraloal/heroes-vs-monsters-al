@@ -14,7 +14,7 @@ class Map:
     def __init__(self) -> None:
         self.map = [["" for _ in range(self.SIZE)] for _ in range(self.SIZE)]
         self.case_seen = [[False for _ in range(self.SIZE)] for _ in range(self.SIZE)]
-        self.case_seen[0][0] = True  # The hero starts at (0, 0)
+        self.case_seen[0][0], self.case_seen[1][0], self.case_seen[0][1] = True, True, True  # The hero starts at (0, 0)
         self._pos = [0, 0]
 
         self._left_monster = 10
@@ -72,15 +72,41 @@ class Map:
         if movement.value[1] < 0 and self.pos_y >= 1:  # Left
             self.pos_y += movement.value[1]
             self.case_seen[self.pos_x][self.pos_y] = True
+            self.check_seen()
         elif movement.value[1] > 0 and self.pos_y <= self.SIZE - 2:  # Right
             self.pos_y += movement.value[1]
             self.case_seen[self.pos_x][self.pos_y] = True
+            self.check_seen()
         elif movement.value[0] > 0 and self.pos_x <= self.SIZE - 2:  # Up
             self.pos_x += movement.value[0]
             self.case_seen[self.pos_x][self.pos_y] = True
+            self.check_seen()
         elif movement.value[0] < 0 and self.pos_x >= 1:  # Down
             self.pos_x += movement.value[0]
             self.case_seen[self.pos_x][self.pos_y] = True
+            self.check_seen()
+
+    def check_seen(self):
+        """Check every movements to uncover the map
+        """
+        x, y = self.pos_x, self.pos_y
+        if x == 0:
+            self.case_seen[x+1][y] = True
+        elif x == self.SIZE-1:
+            self.case_seen[x-1][y] = True
+        else:
+            self.case_seen[x+1][y] = True
+            self.case_seen[x-1][y] = True
+
+        if y == 0:
+            self.case_seen[x][y+1] = True
+        elif y == self.SIZE-1:
+            self.case_seen[x][y-1] = True
+        else:
+            self.case_seen[x][y+1] = True
+            self.case_seen[x][y-1] = True
+
+
 
     def spawn_monsters(self) -> None:
         """Spawn 10 monsters inside the map at the exception of (0, 0) where the
