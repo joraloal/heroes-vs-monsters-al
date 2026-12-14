@@ -15,5 +15,6 @@ def test_initiative():
 
     fight = Fight([dwarf, human], [orc, wolf])
     logger.debug(fight.turn_order)
-    fight.run()
+    hero_won = fight.run()
+    logger.debug("Heroes won" if hero_won else "Enemies won")
     logger.debug(f"{dwarf}, {human}")

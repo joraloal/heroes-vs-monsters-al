@@ -13,6 +13,7 @@ class Fight:
         self.heroes: list[Hero] = heroes
         self.enemies: list[Enemy] = enemies
         self._set_turn_order()
+        self.victory = None
         self._running = True
 
     def _set_turn_order(self):
@@ -32,10 +33,12 @@ class Fight:
     def running(self):
         return self._running
 
-    def run(self) -> Entity:
+    def run(self) -> bool:
         """Resolve the fight completely"""
         while self.running:
             self.take_turn()
+
+        return self.victory
 
     def take_turn(self):
         """Resolve a single turn of the fight. Both entities are updated, and the defending entity will attack next"""
@@ -57,7 +60,7 @@ class Fight:
         if not target_pool:
             self._running = False
             self.cleanup()
-            return attacker.is_hero
+            self.victory = attacker.is_hero
 
         self.turn_order.appendleft(attacker)
 

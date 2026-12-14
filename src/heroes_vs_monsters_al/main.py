@@ -39,8 +39,13 @@ def wait_for_key() -> int:
             return key
 
 
+def clear() -> None:
+    os.system("cls" if os.name == "nt" else "clear")
+
+
 def main() -> None:
     # Pick the hero
+    clear()
     hero_pick = random.choice(["Human", "Dwarf"])
     if hero_pick == "Human":
         hero = Human()
@@ -53,7 +58,6 @@ def main() -> None:
 
     # Main game loop
     while map_mat.left_monster > 0:
-        os.system("cls" if os.name == "nt" else "clear")
         print(f"Monsters left: {map_mat.left_monster}")
         print(f"Hero position: ({map_mat.pos_x}, {map_mat.pos_y})")
 
@@ -104,4 +108,5 @@ def main() -> None:
             return
         map_mat.move(KEY_MOVES[key])
 
+        clear()
     print("Congratulations! You have defeated all the monsters.")
