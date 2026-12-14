@@ -53,10 +53,11 @@ class Fight:
             target_pool.remove(defender)
             self.turn_order.remove(defender)
 
-        # If the team is defeated, the fight is over
+        # If the team is defeated, the fight is over, return True if heroes won
         if not target_pool:
             self._running = False
             self.cleanup()
+            return attacker.is_hero
 
         self.turn_order.appendleft(attacker)
 

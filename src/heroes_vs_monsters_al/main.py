@@ -38,8 +38,8 @@ def wait_for_key() -> int:
         if event.event_type == keyboard.KEY_UP and event.scan_code == key:
             return key
 
-def main() -> None:
 
+def main() -> None:
     # Pick the hero
     hero_pick = random.choice(["Human", "Dwarf"])
     if hero_pick == "Human":
@@ -75,15 +75,21 @@ def main() -> None:
 
         # Check for fighting
         if (map_mat.pos_x, map_mat.pos_y) in map_mat.pos_monsters:
-            print(f"You encountered a monster: {ENNEMIES[map_mat.map[map_mat.pos_x][map_mat.pos_y]]}!")
+            print(
+                f"You encountered a monster: {ENNEMIES[map_mat.map[map_mat.pos_x][map_mat.pos_y]]}!"
+            )
             match map_mat.map[map_mat.pos_x][map_mat.pos_y]:
-                case "W": ennemy = Wolf()
-                case "O": ennemy = Orc()
-                case "B": ennemy = BabyDragon()
-                case _: pass
-            fight = Fight(hero, ennemy)
-            result = fight.run()
-            if result == hero:
+                case "W":
+                    enemy = Wolf()
+                case "O":
+                    enemy = Orc()
+                case "B":
+                    enemy = BabyDragon()
+                case _:
+                    pass
+            fight = Fight([hero], [enemy])
+            won = fight.run()
+            if won:
                 print("You won the fight!")
                 map_mat.left_monster -= 1
                 map_mat.remove_monster()
